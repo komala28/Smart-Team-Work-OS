@@ -1,0 +1,12 @@
+# Ignore environment files with secrets
+.env
+
+# Python virtual env
+.venv/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Flask instance folder
+instance/

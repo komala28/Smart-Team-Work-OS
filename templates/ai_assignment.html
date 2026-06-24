@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Task Assignment</title>
+</head>
+<body>
+
+<h2>AI Task Assignment</h2>
+
+<form method="POST">
+
+    <textarea
+        name="tasks"
+        rows="8"
+        cols="60"
+        placeholder="Enter tasks"
+        required
+    ></textarea>
+
+    <br><br>
+
+    <textarea
+        name="members"
+        rows="6"
+        cols="60"
+        placeholder="Enter team members"
+        required
+    ></textarea>
+
+    <br><br>
+
+    <button type="submit">
+        Assign Tasks
+    </button>
+
+</form>
+
+{% if result %}
+
+<hr>
+
+<h3>Assignment Result</h3>
+
+<pre>{{ result }}</pre>
+
+{% endif %}
+
+</body>
+</html>

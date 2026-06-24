@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header mb-4">
+    <h2>📊 Analytics Dashboard</h2>
+    <p>Track your team's performance and project metrics</p>
+</div>
+
+<div class="row mb-4">
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card dashboard-card projects">
+            <h2>{{ total_projects }}</h2>
+            <p>📁 Total Projects</p>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card dashboard-card tasks">
+            <h2>{{ total_tasks }}</h2>
+            <p>✓ Total Tasks</p>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card dashboard-card completed">
+            <h2>{{ completed_tasks }}</h2>
+            <p>✅ Completed Tasks</p>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card dashboard-card pending">
+            <h2>{{ pending_tasks }}</h2>
+            <p>⏳ Pending Tasks</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">📈 Project Completion Rate</h5>
+            </div>
+            <div class="card-body">
+                <div>
+                    <p class="text-muted mb-2">Overall Completion</p>
+                    <div style="font-size: 2.5rem; font-weight: bold; color: #0056b3; margin-bottom: 20px;">{{ completion_rate }}%</div>
+                </div>
+                <div class="progress" style="height: 10px;">
+                    <div class="progress-bar" role="progressbar" aria-valuenow="{{ completion_rate }}" aria-valuemin="0" aria-valuemax="100" 
+                         data-width="{{ completion_rate }}" 
+                         onload="this.style.width = this.getAttribute('data-width') + '%'"></div>
+                </div>
+                <small class="text-muted">{{ completed_tasks }} of {{ total_tasks }} tasks completed</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">📋 Quick Stats</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Active Projects</span>
+                        <span class="badge badge-success">{{ total_projects }}</span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Tasks in Progress</span>
+                        <span class="badge badge-info">{{ pending_tasks }}</span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Tasks Completed</span>
+                        <span class="badge badge-success">{{ completed_tasks }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.progress-bar').forEach(function(bar) {
+        const width = bar.getAttribute('data-width');
+        if (width) {
+            bar.style.width = width + '%';
+            bar.style.background = 'linear-gradient(90deg, #28a745, #20c997)';
+        }
+    });
+</script>
+
+{% endblock %}

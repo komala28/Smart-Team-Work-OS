@@ -1,0 +1,75 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header mb-4">
+    <h2>AI Project Planner</h2>
+</div>
+
+<div class="card p-4">
+    <form method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">Project Name</label>
+            <input class="form-control" type="text" name="project_name" placeholder="Project Name" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Deadline</label>
+            <input class="form-control" type="text" name="deadline" placeholder="Deadline" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Team Size</label>
+            <input class="form-control" type="number" name="team_size" placeholder="Team Size" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="provider">Provider</label>
+            {% if configured_provider_codes and configured_provider_codes|length > 0 %}
+                {% set default = configured_provider_codes[0] %}
+            {% else %}
+                {% set default = 'openai' %}
+            {% endif %}
+
+            <select class="form-select" name="provider" id="provider">
+                <option value="openai" {% if default == 'openai' %}selected{% endif %} {% if 'openai' not in configured_provider_codes %}disabled{% endif %}>OpenAI GPT</option>
+                <option value="gemini" {% if default == 'gemini' %}selected{% endif %} {% if 'gemini' not in configured_provider_codes %}disabled{% endif %}>Google Gemini</option>
+                <option value="ollama" {% if default == 'ollama' %}selected{% endif %} {% if 'ollama' not in configured_provider_codes %}disabled{% endif %}>Local Ollama</option>
+            </select>
+            {% if configured_provider_codes|length == 0 %}
+            <div class="form-text text-muted">No AI providers configured — select one after adding credentials to <strong>.env</strong>.</div>
+            {% endif %}
+        </div>
+
+            <button class="btn btn-primary" type="submit">Generate Plan</button>
+    </form>
+
+    {% if not provider_configured %}
+    <div class="alert alert-warning mt-4" role="alert">
+        No AI provider is configured. To generate a plan, set `OPENAI_API_KEY`, `GOOGLE_API_KEY`, or `OLLAMA_URL` in your `.env` (see <strong>.env.example</strong>).
+    </div>
+    {% else %}
+    <div class="alert alert-info mt-4" role="alert">
+        Configured providers: {{ configured_providers | join(', ') }}
+    </div>
+    {% endif %}
+
+    {% if warning %}
+    <div class="alert alert-warning mt-4" role="alert">{{ warning }}</div>
+    {% endif %}
+
+    {% if error %}
+    <div class="alert alert-danger mt-4" role="alert">{{ error }}</div>
+    {% endif %}
+
+    {% if result %}
+    <hr>
+    <div class="mt-4">
+        <h3>Generated Plan</h3>
+        <pre>{{ result }}</pre>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

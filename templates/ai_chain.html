@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header mb-4">
+    <h2>🤝 AI Agent Collaboration</h2>
+    <p>Run the planning, assignment, risk, productivity, and summary agents in a single collaboration workflow.</p>
+</div>
+
+<div class="card p-4 mb-4">
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Project Name</label>
+                <input class="form-control" name="project_name" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Deadline</label>
+                <input class="form-control" name="deadline" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Team Size</label>
+                <input class="form-control" type="number" name="team_size" required>
+            </div>
+        </div>
+        <div class="mt-3">
+            <label class="form-label">Team Members</label>
+            <textarea class="form-control" name="members" rows="4" placeholder="Enter team members separated by commas" required></textarea>
+        </div>
+        <div class="mt-3">
+            <label class="form-label">Provider</label>
+            <select class="form-select" name="provider">
+                <option value="openai">OpenAI GPT</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="ollama">Local Ollama</option>
+            </select>
+        </div>
+        <button class="btn btn-primary mt-4" type="submit">Run Collaboration Chain</button>
+    </form>
+</div>
+
+{% if result %}
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card p-3">
+            <h5>📋 Project Plan</h5>
+            <pre>{{ result.plan }}</pre>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card p-3">
+            <h5>🧩 Task Assignment</h5>
+            <pre>{{ result.assignment }}</pre>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card p-3">
+            <h5>⚠️ Risk Analysis</h5>
+            <pre>{{ result.risk }}</pre>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card p-3">
+            <h5>🚀 Productivity</h5>
+            <pre>{{ result.productivity }}</pre>
+        </div>
+    </div>
+    <div class="col-12 mb-4">
+        <div class="card p-3">
+            <h5>🧠 Summary</h5>
+            <pre>{{ result.summary }}</pre>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

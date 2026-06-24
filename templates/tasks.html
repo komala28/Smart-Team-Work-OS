@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4 page-header">
+    <h2>✓ Tasks</h2>
+    <a href="/tasks/create" class="btn btn-success">
+        ➕ Create New Task
+    </a>
+</div>
+
+{% if tasks %}
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Task Title</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Assigned To</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td><strong>{{ task.title }}</strong></td>
+                <td>
+                    {% if task.priority == 'High' %}
+                        <span class="badge badge-danger">🔴 {{ task.priority }}</span>
+                    {% elif task.priority == 'Medium' %}
+                        <span class="badge badge-warning">🟡 {{ task.priority }}</span>
+                    {% else %}
+                        <span class="badge badge-success">🟢 {{ task.priority }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if task.status == 'Completed' %}
+                        <span class="badge badge-success">✅ {{ task.status }}</span>
+                    {% elif task.status == 'In Progress' %}
+                        <span class="badge badge-info">⏳ {{ task.status }}</span>
+                    {% else %}
+                        <span class="badge badge-warning">⏰ {{ task.status }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ task.assigned_to if task.assigned_to else '—' }}</td>
+                <td>
+                    <div class="action-buttons">
+                        <a href="/tasks/edit/{{ task.id }}" class="btn btn-warning btn-sm">
+                            ✏️ Edit
+                        </a>
+                        <a href="/tasks/delete/{{ task.id }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">
+                            🗑️ Delete
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="card">
+    <div class="card-body empty-state">
+        <div class="empty-state-icon">📭</div>
+        <p>No tasks yet. <a href="/tasks/create">Create your first task</a></p>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

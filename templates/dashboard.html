@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h2>👋 Welcome back, {{ current_user.username }}!</h2>
+    <p style="color: #666; margin-top: 8px;">Here's your project overview</p>
+</div>
+
+<div class="row">
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card dashboard-card projects">
+            <h2>{{ total_projects }}</h2>
+            <p>📁 Projects</p>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card dashboard-card tasks">
+            <h2>{{ total_tasks }}</h2>
+            <p>✓ Total Tasks</p>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card dashboard-card completed">
+            <h2>{{ completed_tasks }}</h2>
+            <p>✅ Completed</p>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card dashboard-card pending">
+            <h2>{{ pending_tasks }}</h2>
+            <p>⏳ Pending</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <a href="/projects" class="btn btn-primary">
+                        📁 View All Projects
+                    </a>
+                    <a href="/projects/create" class="btn btn-success">
+                        ➕ Create New Project
+                    </a>
+                    <a href="/tasks" class="btn btn-info" style="background: linear-gradient(135deg, #17a2b8, #138496);">
+                        ✓ Manage Tasks
+                    </a>
+                    <a href="/ai" class="btn btn-primary">
+                        🤖 AI Workspace
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

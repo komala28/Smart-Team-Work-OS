@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-7">
+
+        <div class="page-header mb-4">
+            <h2>📝 Create New Project</h2>
+            <p>Set up a new project and start collaborating with your team</p>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <form method="POST">
+
+                    <div class="form-group">
+                        <label class="form-label">📁 Project Title</label>
+                        <input
+                            type="text"
+                            name="title"
+                            class="form-control"
+                            placeholder="Enter project title (e.g., Website Redesign)"
+                            required
+                            maxlength="100">
+                        <small class="text-muted">Give your project a clear, descriptive name</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">📄 Project Description</label>
+                        <textarea
+                            name="description"
+                            class="form-control"
+                            placeholder="Describe your project goals, scope, and key details..."
+                            rows="5"
+                            maxlength="500"></textarea>
+                        <small class="text-muted">Help your team understand the project at a glance</small>
+                    </div>
+
+                    <div class="d-flex gap-3 pt-3">
+                        <button
+                            type="submit"
+                            class="btn btn-success flex-grow-1">
+                            ✅ Create Project
+                        </button>
+                        <a href="/projects" class="btn btn-secondary flex-grow-1">
+                            ❌ Cancel
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

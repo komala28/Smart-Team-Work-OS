@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="home-hero text-white py-5 rounded-4 mb-5">
+    <div class="row align-items-center">
+        <div class="col-lg-7">
+            <h1 class="display-4 fw-bold">Smart Team Work OS</h1>
+            <p class="lead text-white-75">Your simple team workspace for projects, tasks, analytics, and AI-powered planning. Get started fast with a clean dashboard and guided workflows.</p>
+            <div class="mt-4">
+                <a href="/login" class="btn btn-lg btn-light me-2">Login</a>
+                <a href="/register" class="btn btn-lg btn-outline-light">Register</a>
+            </div>
+        </div>
+        <div class="col-lg-5 mt-4 mt-lg-0">
+            <div class="card bg-white text-dark home-hero-card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="mb-3">Quick start</h5>
+                    <p class="mb-3">Login, create your first project, add tasks, and explore the AI workspace.</p>
+                    <ul class="ps-3 mb-0">
+                        <li>Project management</li>
+                        <li>Task tracking</li>
+                        <li>Team analytics</li>
+                        <li>AI assistants</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="feature-card p-4 h-100">
+                <div class="feature-icon mb-3">📁</div>
+                <h5>Projects</h5>
+                <p class="mb-0 text-muted">Create project boards and capture scope, goals, and status in one place.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-card p-4 h-100">
+                <div class="feature-icon mb-3">📝</div>
+                <h5>Tasks</h5>
+                <p class="mb-0 text-muted">Add tasks, assign team members, and track priorities from start to finish.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-card p-4 h-100">
+                <div class="feature-icon mb-3">📊</div>
+                <h5>Analytics</h5>
+                <p class="mb-0 text-muted">Monitor progress with clear metrics for completion and task status.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-card p-4 h-100">
+                <div class="feature-icon mb-3">🤖</div>
+                <h5>AI Tools</h5>
+                <p class="mb-0 text-muted">Use AI for planning, task assignment, risk analysis, and smart assistance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="row align-items-center mb-5">
+    <div class="col-lg-6">
+        <div class="card p-4 shadow-sm border-0">
+            <div class="card-body">
+                <h3 class="fw-bold">How it works</h3>
+                <div class="mt-4">
+                    <div class="mb-3">
+                        <h6 class="fw-semibold">1. Register or login</h6>
+                        <p class="text-muted mb-0">Create your account and access the dashboard to manage your team.</p>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="fw-semibold">2. Set up your projects</h6>
+                        <p class="text-muted mb-0">Define projects, add descriptions, and organize your work in one place.</p>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="fw-semibold">3. Add tasks and assign roles</h6>
+                        <p class="text-muted mb-0">Create tasks, set priorities, and assign team members to each task.</p>
+                    </div>
+                    <div class="mb-3">
+                        <h6 class="fw-semibold">4. Track progress</h6>
+                        <p class="text-muted mb-0">Use analytics to understand completed work and what remains.</p>
+                    </div>
+                    <div class="mb-0">
+                        <h6 class="fw-semibold">5. Use AI helpers</h6>
+                        <p class="text-muted mb-0">Open the AI workspace for planning, task assignment, risk detection, and instant guidance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 mt-4 mt-lg-0">
+        <div class="card bg-light p-4 border-0 shadow-sm">
+            <div class="card-body">
+                <h3 class="fw-bold">Why choose this platform?</h3>
+                <ul class="ps-3">
+                    <li class="mb-2">Easy-to-use interface designed for teams</li>
+                    <li class="mb-2">All-in-one project, task, and analytics management</li>
+                    <li class="mb-2">Built-in AI features for smarter planning</li>
+                    <li>Responsive design for desktop and mobile</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="text-center mb-5">
+    <div class="card p-4 shadow-sm border-0">
+        <div class="card-body">
+            <h3>Start building your team workflow today</h3>
+            <p class="text-muted mb-4">Click login to continue or register to begin setting up your first project.</p>
+            <a href="/register" class="btn btn-primary btn-lg me-2">Register Now</a>
+            <a href="/login" class="btn btn-outline-primary btn-lg">Login</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

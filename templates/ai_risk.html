@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Risk Analysis</title>
+</head>
+<body>
+
+<h2>AI Risk Analysis</h2>
+
+<form method="POST">
+
+    <input
+        type="text"
+        name="task"
+        placeholder="Task Name"
+        required
+    >
+
+    <br><br>
+
+    <input
+        type="text"
+        name="progress"
+        placeholder="Progress %"
+        required
+    >
+
+    <br><br>
+
+    <input
+        type="text"
+        name="deadline"
+        placeholder="Deadline"
+        required
+    >
+
+    <br><br>
+
+    <select name="provider" required>
+        <option value="openai">OpenAI GPT</option>
+        <option value="gemini">Google Gemini</option>
+        <option value="ollama">Local Ollama</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">
+        Analyze Risk
+    </button>
+
+</form>
+
+{% if result %}
+
+<hr>
+
+<h3>Risk Report</h3>
+
+<pre>{{ result }}</pre>
+
+{% endif %}
+
+</body>
+</html>
